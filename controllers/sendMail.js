@@ -29,7 +29,8 @@ const create = async (req, res) => {
       'from: ' + req.body.email + ' Message: ' + req.body.messageHtml
     var mail = {
       from: req.body.name,
-      to: 'yyasmeen.b@gmail.com',
+      // to: 'yyasmeen.b@gmail.com',
+      to: 'abdulamir0@gmail.com',
       subject: 'Booked Contact Request',
       html: messageString
     }

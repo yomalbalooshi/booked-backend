@@ -1,5 +1,4 @@
-module.exports = {
-  mockHotels: [
+const mockHotels = [
     {
       name: "Royal Palace",
       description: "A luxurious retreat with stunning views of the city.",
@@ -756,5 +755,11 @@ module.exports = {
       location: "",
       amenities: ["Spacious Rooms", "Fitness Center", "Culinary Delights"]
     }
-  ]
+]
+
+module.exports = {
+  mockHotels: mockHotels.map((hotel, index) => ({
+    ...hotel,
+    image: `/images/hotels/hotel-${String((index % 108) + 1).padStart(3, '0')}.jpg`
+  }))
 }

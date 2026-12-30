@@ -1,5 +1,4 @@
-module.exports = {
-  mockRooms: [
+const mockRooms = [
     {
       roomType: "Standard Room",
       price: 120,
@@ -369,5 +368,11 @@ module.exports = {
       "maxChildren": 1,
       "images": []
     }
-  ]
+]
+
+module.exports = {
+  mockRooms: mockRooms.map((room, index) => ({
+    ...room,
+    images: [`/images/rooms/room-${String((index % 30) + 1).padStart(2, '0')}.jpg`]
+  }))
 }
